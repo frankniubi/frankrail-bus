@@ -1,0 +1,16 @@
+FrankRail Bus contains the work of others. Each part keeps its own licence.
+
+assets/mtr/yutong_zk6108/*
+  Yutong ZK6108HGH from "Buses4MC" 1.0.1 (https://modrinth.com/resourcepack/buses4mc)
+  Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0.txt)
+  Changes: the scripts and the sign font are not included. The doors, lights, signs and floors are described
+  with new MTR part definitions (body_*.json, space*), under the same licence. Model and textures are unchanged.
+
+assets/mtr/kia_granbird/*, assets/mtr/granbird_*, assets/mtr/*_floor_*
+  Kia Granbird 3.0 (https://modrinth.com/resourcepack/kia-granbird)
+  Licence: GNU General Public License v3.0 or later (GPL-3.0.txt)
+  Unchanged. The editable models are in assets/mtr/kia_granbird/original_bbmodels.
+
+assets/mtr/sounds/yutong/*, assets/mtr/sounds.json
+  Bus sounds that come with both packs.
+
