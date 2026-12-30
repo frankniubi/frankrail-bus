@@ -12,7 +12,7 @@ import uuid
 import zipfile
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "build/libs" / f"frankrail-bus-{VERSION}.jar"
 YUTONG = "assets/mtr/yutong_zk6108/"
@@ -125,7 +125,7 @@ def yutong_vehicle():
                 "positionDefinitionsResource": f"mtr:yutong_zk6108/{name}_positions.json", "flipTextureV": True}
 
     return {
-        "id": "yutong_zk6108", "name": "Yutong ZK6108HGH (city bus)", "color": "568D54", "transportMode": "TRAIN", "length": 11, "width": 2.6,
+        "id": "yutong_zk6108", "name": "Yutong ZK6108HGH (city bus)", "color": "568D54", "transportMode": "BUS", "length": 11, "width": 2.6,
         "bogie1Position": round(-3.324 + .35, 3), "bogie2Position": round(1.955 + .35, 3), "couplingPadding1": 0, "couplingPadding2": 0,
         "description": "A low-floor city bus with a front and a middle door", "wikipediaArticle": "Yutong", "tags": [],
         "models": [model("yutong.obj", "body"), model("space.bbmodel", "space")], "bogie1Models": [], "bogie2Models": [],
@@ -156,6 +156,8 @@ def main():
     files[YUTONG + "space.bbmodel"], files[YUTONG + "space_properties.json"], files[YUTONG + "space_positions.json"] = dump(model), dump(space), dump(space_positions)
 
     resources = json.loads(files["assets/mtr/mtr_custom_resources.json"].decode("utf-8-sig"))
+    for vehicle in resources["vehicles"]:
+        vehicle["transportMode"] = "BUS"
     resources["vehicles"].insert(0, yutong_vehicle())
     files["assets/mtr/mtr_custom_resources.json"] = dump(resources)
 

@@ -11,9 +11,10 @@ stores the vehicle ids.
 Build: `python -I build.py` → `build/libs/frankrail-bus-<version>.jar`. `sources/` holds the two unmodified downloads.
 
 ## Using them
-In a depot, edit a siding (at least 11 m or 13 m long), choose the bus as its vehicle. Buses are MTR "train" vehicles and follow rails; give
-the rail no style to hide it on a road. A bus route should end in a loop: at a dead end MTR reverses the vehicle and the bus drives
-backwards with its doors on the other side.
+All vehicles in this pack use the `BUS` transport mode (`TransportMode.BUS`) and are controlled via the independent **Bus Dashboard** (`mtr:bus_dashboard`) with **Bus Nodes** (`mtr:bus_node`):
+- Place **Bus Nodes** (`mtr:bus_node`) along roads and connect them with standard MTR rail connectors, platform connectors (bus stops), and siding connectors (bus depot bays). Bus tracks default to hidden on roads so no steel rails appear unless you hold a rail tool or assign a custom style.
+- Use the **Bus Dashboard** (`mtr:bus_dashboard`) to manage Bus routes (with `Bus` / `Minibus` / `Express Bus` route types), Bus depots, Bus sidings (at least 11 m for Yutong or 13 m for Granbird), and Bus stop platforms independently from rail, boat, cable car, and flight networks.
+- A bus route should end in a loop: at a dead end MTR reverses the vehicle and the bus drives backwards with its doors on the other side.
 
 ## Why the Yutong is not the original script vehicle
 Its scripts include `mtr:lib/harrys_lib.js`, which only exists for NTE (MTR 3), so it would not load, and they redraw the sign texture
